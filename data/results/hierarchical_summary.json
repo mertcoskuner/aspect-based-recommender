@@ -1,0 +1,10 @@
+{
+  "linkage": "ward",
+  "aspect_k": 15,
+  "aspect_silhouette": 0.0220377766199359,
+  "n_aspects": 4865,
+  "feature_dim": 46,
+  "n_products": 6636,
+  "product_k": 30,
+  "product_silhouette": 0.2368066906929016
+}

@@ -1,0 +1,48 @@
+# Data — never commit raw/processed datasets or model outputs
+data/raw/
+data/processed/
+data/results/bertopic_model
+data/results/bertopic_model/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Environments
+.venv/
+venv/
+env/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# HuggingFace cache
+.cache/
+
+# Model weights & large binaries
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.npy
+*.npz
+*.h5
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs & experiment checkpoints
+logs/
+scripts/logs/
+*.log
+checkpoints/
+
+plans/

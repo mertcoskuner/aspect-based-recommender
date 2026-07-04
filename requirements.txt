@@ -1,0 +1,36 @@
+# Data collection
+datasets          # Hugging Face datasets (Amazon Reviews 2023)
+
+# Data handling
+pandas
+numpy
+
+# NLP / Preprocessing
+nltk
+spacy
+
+# ABSA — InstructABSA
+transformers
+torch
+
+# Topic Modeling
+scikit-learn          # LDA (LatentDirichletAllocation)
+bertopic
+sentence-transformers
+umap-learn
+hdbscan
+
+# Clustering & evaluation
+scikit-learn
+
+# Recommendation
+scipy
+
+# Visualisation
+matplotlib
+seaborn
+plotly
+
+# Notebook support
+jupyter
+ipykernel

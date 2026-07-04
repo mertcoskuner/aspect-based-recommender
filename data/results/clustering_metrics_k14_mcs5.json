@@ -1,0 +1,8 @@
+{
+  "kmeans_silhouette": 0.327139,
+  "hdbscan_silhouette": 0.61059,
+  "kmeans_n_clusters": 14,
+  "hdbscan_n_clusters": 53,
+  "hdbscan_noise_count": 250,
+  "best_algorithm": "hdbscan"
+}

@@ -1,0 +1,31 @@
+--start-stage 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 2 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 3 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 4 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 5 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 6 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 7 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 8 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 9 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 10 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 11 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 12 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 13 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 14 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 15 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 8 --hdbscan-min 10 --query B002BBJMO6
+--start-stage 6 --kmeans-k 8 --hdbscan-min 20 --query B002BBJMO6
+--start-stage 6 --kmeans-k 8 --hdbscan-min 30 --query B002BBJMO6
+--start-stage 6 --kmeans-k 8 --hdbscan-min 50 --query B002BBJMO6
+--start-stage 7 --kmeans-k 8 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 16 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 17 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 18 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 19 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 20 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 25 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 6 --kmeans-k 30 --hdbscan-min 5 --query B002BBJMO6
+--start-stage 4 --end-stage 4 --topic-model lda --lda-n-topics 50 --query B002BBJMO6
+--start-stage 4 --end-stage 4 --topic-model lda --lda-n-topics 80 --query B002BBJMO6
+--start-stage 4 --end-stage 4 --topic-model lda --lda-n-topics 100 --query B002BBJMO6
+--start-stage 4 --end-stage 4 --topic-model lda --lda-n-topics 200 --query B002BBJMO6

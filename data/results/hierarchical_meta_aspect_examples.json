@@ -1,0 +1,197 @@
+[
+  {
+    "cluster": 12,
+    "n_aspects": 1160,
+    "mentions": 5114,
+    "examples": [
+      "aa",
+      "access to all relevant holes",
+      "accomodation",
+      "activation",
+      "acts",
+      "adjust to how you want to use it"
+    ]
+  },
+  {
+    "cluster": 4,
+    "n_aspects": 163,
+    "mentions": 2132,
+    "examples": [
+      "apple case",
+      "apple spec cases",
+      "apple version of this case",
+      "army green case",
+      "basic case",
+      "black case"
+    ]
+  },
+  {
+    "cluster": 1,
+    "n_aspects": 308,
+    "mentions": 1527,
+    "examples": [
+      "access to charge",
+      "after market charger cords",
+      "ah charger",
+      "air charging",
+      "anker port charger",
+      "apple cables"
+    ]
+  },
+  {
+    "cluster": 6,
+    "n_aspects": 274,
+    "mentions": 1514,
+    "examples": [
+      "abrasion protection",
+      "accident prevention",
+      "alpha glass screen protector",
+      "amazon choice tempered glass for screen",
+      "amazon choice tempered glass for screen great case with price",
+      "amount of protection"
+    ]
+  },
+  {
+    "cluster": 7,
+    "n_aspects": 663,
+    "mentions": 1476,
+    "examples": [
+      "GPS navigation",
+      "a and s series phones",
+      "access",
+      "access port",
+      "access to cards",
+      "accessibility"
+    ]
+  },
+  {
+    "cluster": 10,
+    "n_aspects": 268,
+    "mentions": 1115,
+    "examples": [
+      "amir clip on lens",
+      "application application video",
+      "application video",
+      "area around camera",
+      "area of the screen",
+      "area on the back"
+    ]
+  },
+  {
+    "cluster": 13,
+    "n_aspects": 316,
+    "mentions": 1029,
+    "examples": [
+      "after market band",
+      "apple nike series watch",
+      "apple watch",
+      "apple watch band",
+      "apple watch band alternative",
+      "apple watch cable"
+    ]
+  },
+  {
+    "cluster": 3,
+    "n_aspects": 301,
+    "mentions": 986,
+    "examples": [
+      "ac adapter",
+      "adapter",
+      "adapters",
+      "adaptor",
+      "adhesive pop socket",
+      "american standard socket"
+    ]
+  },
+  {
+    "cluster": 15,
+    "n_aspects": 219,
+    "mentions": 879,
+    "examples": [
+      "ac vent grip",
+      "ac vent mount",
+      "adjustable angle cell phone stand compatible with mobile phone iphone tablet kindle ipad mini black",
+      "air conditioning vent",
+      "air from the vent",
+      "air vent"
+    ]
+  },
+  {
+    "cluster": 11,
+    "n_aspects": 312,
+    "mentions": 872,
+    "examples": [
+      "adjustable light brightness",
+      "aluminium frame",
+      "aluminum",
+      "aluminum material",
+      "aluminum panel",
+      "aluminum ring"
+    ]
+  },
+  {
+    "cluster": 8,
+    "n_aspects": 246,
+    "mentions": 673,
+    "examples": [
+      "access to the buttons",
+      "apple remotes",
+      "audible click",
+      "audio",
+      "audio jack",
+      "audio output"
+    ]
+  },
+  {
+    "cluster": 5,
+    "n_aspects": 287,
+    "mentions": 592,
+    "examples": [
+      "adhesion",
+      "adhesion for the mount",
+      "adhesion on the base",
+      "adhesion process",
+      "adhesive",
+      "adhesive pad"
+    ]
+  },
+  {
+    "cluster": 9,
+    "n_aspects": 126,
+    "mentions": 394,
+    "examples": [
+      "active pens",
+      "anti finger print",
+      "antiglare antifingerprint screen protector",
+      "apple magnetic tip",
+      "apple pen",
+      "apple pencil"
+    ]
+  },
+  {
+    "cluster": 2,
+    "n_aspects": 146,
+    "mentions": 270,
+    "examples": [
+      "ac charger",
+      "built in usb port",
+      "c cable",
+      "c charger",
+      "c connector",
+      "c cords"
+    ]
+  },
+  {
+    "cluster": 14,
+    "n_aspects": 76,
+    "mentions": 169,
+    "examples": [
+      "aukey magnetic mount",
+      "car phone magnet",
+      "dime magnet",
+      "jewel magnet on the back",
+      "magcase",
+      "magnet"
+    ]
+  }
+]

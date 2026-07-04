@@ -1,0 +1,10 @@
+--pipeline hierarchical --dataset data/raw/reviews.csv --query B002BBJMO6
+--pipeline hierarchical --start-stage 4 --end-stage 4
+--pipeline hierarchical --start-stage 5 --end-stage 5
+--pipeline hierarchical --start-stage 6 --end-stage 6
+--pipeline hierarchical --start-stage 7 --top-n 3 --query B002BBJMO6
+--pipeline hierarchical --start-stage 7 --top-n 5 --query B002BBJMO6
+--pipeline hierarchical --start-stage 7 --top-n 10 --query B002BBJMO6
+--pipeline hierarchical --start-stage 4 --end-stage 7 --top-n 5 --query B002BBJMO6
+--pipeline hierarchical --start-stage 5 --end-stage 7 --top-n 5 --query B002BBJMO6
+--pipeline hierarchical --start-stage 6 --end-stage 7 --top-n 5 --query B002BBJMO6
