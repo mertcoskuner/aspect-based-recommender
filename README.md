@@ -8,7 +8,7 @@ Content-based product recommendation from Amazon reviews using instruction-tuned
 This project mines Amazon product reviews to build a per-product opinion profile and recommends similar products from review text alone, without any user interaction history. It combines aspect-based sentiment analysis, topic modeling, feature fusion, and clustering, and reports the clustering quality from a systematic hyperparameter sweep.
 
 <p align="center">
-  <img src="data/results/figures/hierarchical_dendrogram.png" alt="Hierarchical clustering dendrogram of SBERT aspect embeddings" width="80%">
+  <img src="results/figures/hierarchical_dendrogram.png" alt="Hierarchical clustering dendrogram of SBERT aspect embeddings" width="80%">
 </p>
 <p align="center"><em>Ward-linkage dendrogram over 4,865 SBERT-embedded aspect terms; the silhouette-selected cut yields 15 meta-aspects.</em></p>
 
@@ -23,16 +23,16 @@ This project mines Amazon product reviews to build a per-product opinion profile
 | Meta-aspect clustering | Ward (k=15) | Silhouette | 0.022 (weak, see discussion) |
 
 <p align="center">
-  <img src="data/results/figures/umap_scatter.png" alt="UMAP projection of product feature vectors colored by cluster" width="48%">
-  <img src="data/results/figures/silhouette_vs_k.png" alt="Silhouette score versus number of K-Means clusters" width="48%">
+  <img src="results/figures/umap_scatter.png" alt="UMAP projection of product feature vectors colored by cluster" width="48%">
+  <img src="results/figures/silhouette_vs_k.png" alt="Silhouette score versus number of K-Means clusters" width="48%">
 </p>
 
 <p align="center">
-  <img src="data/results/figures/lda_coherence_vs_ntopics.png" alt="LDA c_v coherence versus number of topics" width="48%">
-  <img src="data/results/figures/algorithm_comparison.png" alt="K-Means versus HDBSCAN silhouette comparison" width="48%">
+  <img src="results/figures/lda_coherence_vs_ntopics.png" alt="LDA c_v coherence versus number of topics" width="48%">
+  <img src="results/figures/algorithm_comparison.png" alt="K-Means versus HDBSCAN silhouette comparison" width="48%">
 </p>
 
-HDBSCAN reaches a much higher silhouette than K-Means, but the comparison is not apples-to-apples: HDBSCAN's score is computed only over the points it assigns to clusters, excluding the 250 reviews it labels as noise, whereas the K-Means score covers all 825 products. As an honest robustness check, `data/results/fair_silhouette.json` re-scores K-Means both on the full data and on HDBSCAN's non-noise subset across k = 2..30. On that same non-noise subset K-Means climbs from 0.32 (k=8) to about 0.51 (k=30), so a large part of HDBSCAN's apparent advantage comes from discarding hard-to-cluster points rather than from a fundamentally better partition. Treat the 0.611 headline number with that caveat in mind.
+HDBSCAN reaches a much higher silhouette than K-Means, but the comparison is not apples-to-apples: HDBSCAN's score is computed only over the points it assigns to clusters, excluding the 250 reviews it labels as noise, whereas the K-Means score covers all 825 products. As an honest robustness check, `results/fair_silhouette.json` re-scores K-Means both on the full data and on HDBSCAN's non-noise subset across k = 2..30. On that same non-noise subset K-Means climbs from 0.32 (k=8) to about 0.51 (k=30), so a large part of HDBSCAN's apparent advantage comes from discarding hard-to-cluster points rather than from a fundamentally better partition. Treat the 0.611 headline number with that caveat in mind.
 
 ## Overview
 
@@ -105,7 +105,7 @@ Raw Reviews
 **Motivation and honest result.** ABSA extracts 4,865 distinct aspect strings, many of which are near-synonyms ("battery", "battery life", "charge"). Embedding them with SBERT and clustering with Ward linkage collapses them into 15 meta-aspects, which makes the per-product vectors denser and more comparable. However, the aspect-level silhouette at the selected cut is only **0.022**, meaning the aspect embeddings do not form well-separated clusters. In practice the dendrogram cut acts as a soft dimensionality reduction rather than a discovery of crisp semantic groups. The downstream product-level clustering on these vectors is more reasonable (k=30, silhouette 0.237 over 6,636 products), but this pipeline should be read as an exploratory alternative, not a stronger method than the standard one.
 
 <p align="center">
-  <img src="data/results/figures/hierarchical_meta_aspect_sizes.png" alt="Sizes of the 15 hierarchical meta-aspect clusters" width="60%">
+  <img src="results/figures/hierarchical_meta_aspect_sizes.png" alt="Sizes of the 15 hierarchical meta-aspect clusters" width="60%">
 </p>
 
 ## Dataset
@@ -120,17 +120,8 @@ Please cite the dataset (Hou et al., 2024) if you use it.
 
 ## Installation
 
-With [uv](https://github.com/astral-sh/uv) (recommended, reproducible via `uv.lock`):
-
 ```bash
-uv sync
-```
-
-Or with pip:
-
-```bash
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+pip install -r requirements.txt          # includes the en_core_web_sm spaCy model
 python -m nltk.downloader stopwords wordnet
 ```
 
@@ -154,7 +145,7 @@ python main.py --dataset data/raw/reviews.csv --topic-model both
 python main.py --pipeline hierarchical --dataset data/raw/reviews.csv --query B09XYZ123
 ```
 
-The pipeline supports stage-based resumption. Intermediate artifacts are written to `data/processed/` and `data/results/`, so you can rerun a subset of stages:
+The pipeline supports stage-based resumption. Intermediate artifacts are written to `data/processed/` and `results/`, so you can rerun a subset of stages:
 
 ```bash
 # Skip stages 1-4 and start from feature building
@@ -170,47 +161,47 @@ Hyperparameters (K-Means k, HDBSCAN min cluster size, LDA n_topics) were swept a
 
 ```bash
 # SLURM cluster (edit partition / environment activation in the script first)
-sbatch run_experiments.sh
-TASK_FILE=scripts/hierarchical_experiments_tasks.txt sbatch run_experiments.sh
+sbatch scripts/run_experiments.sh
+TASK_FILE=scripts/hierarchical_experiments_tasks.txt sbatch scripts/run_experiments.sh
 ```
 
 `run_experiments.sh` is parameterized with `$SLURM_SUBMIT_DIR` and relative paths; adjust the `--partition`, `--gres`, and environment-activation lines for your site. The task argument lists live in `scripts/experiments_tasks.txt` and `scripts/hierarchical_experiments_tasks.txt`.
 
-If you do not have a cluster, `colab.ipynb` runs the same task files sequentially in Google Colab, and the seven stage notebooks in `notebooks/` walk through the pipeline interactively.
+If you do not have a cluster, `notebooks/colab.ipynb` runs the same task files sequentially in Google Colab, and the seven stage notebooks in `notebooks/` walk through the pipeline interactively.
 
-Once the sweep artifacts exist under `data/results/`, regenerate every figure with:
+Once the sweep artifacts exist under `results/`, regenerate every figure with:
 
 ```bash
-python scripts/analyze_results.py
+python main.py --mode analyze
 ```
 
-Consolidated sweep results are also provided as CSVs: `data/results/clustering_sweep_summary.csv` and `data/results/lda_coherence_sweep.csv`.
+Consolidated sweep results are also provided as CSVs: `results/clustering_sweep_summary.csv` and `results/lda_coherence_sweep.csv`.
 
 ## Repository structure
 
 ```
-├── main.py                  # Pipeline runner (both variants, stage resumption)
-├── config.py                # Central hyperparameters, model names, paths
-├── requirements.txt         # Dependencies (see pyproject.toml / uv.lock for pins)
-├── run_experiments.sh       # SLURM job-array sweep driver
-├── colab.ipynb              # Google Colab orchestrator
+├── main.py                  # Entry point: --mode pipeline (default) | analyze
+├── args.py                  # args_parser(): every command-line option
+├── pipeline.py              # Standard and hierarchical pipeline runners (stage resumption)
+├── analyze.py               # Regenerates the sweep figures and summary
+├── requirements.txt         # Dependencies (Python 3.12)
 │
-├── data/results/            # Metrics JSONs, sweep CSVs, and figures/
-│
-├── notebooks/               # 01_eda … 07_hierarchical_aspect_pipeline
-│
+├── results/                 # Metrics JSONs, sweep CSVs, and figures/
+├── notebooks/               # colab.ipynb runner + 01_eda … 07_hierarchical_aspect_pipeline
 ├── scripts/
-│   ├── analyze_results.py   # Aggregates sweep outputs into figures
+│   ├── run_experiments.sh   # SLURM job-array sweep driver
 │   └── *_tasks.txt          # Sweep argument lists
 │
 └── src/
+    ├── params/              # Paths, model names, hyperparameter defaults
     ├── scraper/             # Amazon-Reviews-2023 downloader (Hugging Face)
     ├── preprocessing/       # Text cleaning
     ├── absa/                # InstructABSA wrapper
     ├── topic_modeling/      # LDA and BERTopic
     ├── features/            # Feature fusion + aspect-cluster features
     ├── clustering/          # K-Means, HDBSCAN, hierarchical aspect clustering
-    └── recommendation/      # Cosine-similarity recommenders
+    ├── recommendation/      # Cosine-similarity recommenders
+    └── utils/               # Sweep-result loaders and figures
 ```
 
 ## Limitations and future work

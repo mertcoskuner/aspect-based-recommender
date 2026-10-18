@@ -1,10 +1,4 @@
-"""
-Text preprocessing pipeline.
-Input:  raw review DataFrame  (columns: product_id, rating, review_text, ...)
-Output: processed DataFrame   (adds: clean_text, tokens)
-
-Steps: lowercase → strip HTML/URLs/non-alpha → tokenize → remove stopwords → lemmatize
-"""
+"""Text preprocessing: adds ``clean_text`` and ``tokens`` to the review DataFrame."""
 
 import re
 
@@ -19,8 +13,8 @@ nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 
 STOP_WORDS = set(stopwords.words("english"))
 
-_HTML_RE  = re.compile(r"<[^>]+>")
-_URL_RE   = re.compile(r"https?://\S+|www\.\S+")
+_HTML_RE = re.compile(r"<[^>]+>")
+_URL_RE = re.compile(r"https?://\S+|www\.\S+")
 _ALPHA_RE = re.compile(r"[^a-z\s']")
 _SPACE_RE = re.compile(r"\s+")
 
@@ -62,9 +56,7 @@ def preprocess(df: pd.DataFrame) -> pd.DataFrame:
     df["clean_text"] = df["review_text"].apply(clean)
     df = df[df["clean_text"].str.strip() != ""].reset_index(drop=True)
 
-    tokens_no_stop = [
-        remove_stopwords(tokenize(t)) for t in df["clean_text"]
-    ]
+    tokens_no_stop = [remove_stopwords(tokenize(t)) for t in df["clean_text"]]
 
     joined = [" ".join(t) for t in tokens_no_stop]
     df["tokens"] = _lemmatize_batch(joined)

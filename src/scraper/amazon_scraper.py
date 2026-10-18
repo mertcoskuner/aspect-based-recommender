@@ -1,22 +1,7 @@
+"""Downloads the Amazon Reviews 2023 — Cell Phones & Accessories category from Hugging
+Face and saves a clean CSV to data/raw/.
 """
-Downloads the Amazon Reviews 2023 — Cell Phones & Accessories category
-from Hugging Face and saves a clean CSV to data/raw/.
 
-Source : McAuley-Lab/Amazon-Reviews-2023
-File   : raw/review_categories/Cell_Phones_and_Accessories.jsonl
-
-Output columns saved to CSV:
-    product_id   — parent_asin (groups colour/size variants)
-    rating       — 1.0 – 5.0
-    review_title — title of the review
-    review_text  — body text of the review
-    verified     — verified_purchase flag
-    timestamp    — unix timestamp
-
-Usage:
-    python -m src.scraper.amazon_scraper
-    python -m src.scraper.amazon_scraper --sample 100000
-"""
 import argparse
 import json
 import gzip
@@ -25,19 +10,19 @@ from pathlib import Path
 import pandas as pd
 from huggingface_hub import hf_hub_download
 
-from config import DATA_RAW
+from src.params.pipeline_params import DATA_RAW
 
-DATASET_REPO  = "McAuley-Lab/Amazon-Reviews-2023"
-JSONL_PATH    = "raw/review_categories/Cell_Phones_and_Accessories.jsonl"
-OUTPUT_FILE   = DATA_RAW / "cell_phones_reviews.csv"
+DATASET_REPO = "McAuley-Lab/Amazon-Reviews-2023"
+JSONL_PATH = "raw/review_categories/Cell_Phones_and_Accessories.jsonl"
+OUTPUT_FILE = DATA_RAW / "cell_phones_reviews.csv"
 
 KEEP_COLS = {
-    "parent_asin":       "product_id",
-    "rating":            "rating",
-    "title":             "review_title",
-    "text":              "review_text",
+    "parent_asin": "product_id",
+    "rating": "rating",
+    "title": "review_title",
+    "text": "review_text",
     "verified_purchase": "verified",
-    "timestamp":         "timestamp",
+    "timestamp": "timestamp",
 }
 
 
@@ -49,9 +34,8 @@ def _open(path: str):
 
 
 def download(sample: int | None = None) -> pd.DataFrame:
-    """
-    Download the JSONL review file and return a DataFrame.
-    Pass sample=N to stop after N rows (memory-efficient for large files).
+    """Download the JSONL review file and return a DataFrame. Pass sample=N to stop
+    after N rows (memory-efficient for large files).
     """
     print(f"Downloading {JSONL_PATH} from HuggingFace Hub...")
     local_path = hf_hub_download(
@@ -88,8 +72,12 @@ def save(df: pd.DataFrame, path: Path = OUTPUT_FILE) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Download Amazon Cell Phones reviews")
-    parser.add_argument("--sample", type=int, default=None,
-                        help="Limit to first N rows (omit for full dataset)")
+    parser.add_argument(
+        "--sample",
+        type=int,
+        default=None,
+        help="Limit to first N rows (omit for full dataset)",
+    )
     args = parser.parse_args()
 
     df = download(sample=args.sample)

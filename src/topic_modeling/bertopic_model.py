@@ -1,9 +1,5 @@
-"""
-BERTopic topic modeling.
-Pipeline: sentence-transformers → UMAP → HDBSCAN → c-TF-IDF
-Input:  clean review texts (str)
-Output: (model, topic assignments, doc-topic distributions)
-        coherence: gensim Cv (falls back to proxy if gensim unavailable)
+"""BERTopic topic modeling (sentence-transformers, UMAP, HDBSCAN, c-TF-IDF) with gensim
+C_v coherence.
 """
 
 import json
@@ -18,9 +14,8 @@ from hdbscan import HDBSCAN
 
 
 def train(texts: list[str], min_topic_size: int) -> tuple[Any, list[int]]:
-    """
-    Fit BERTopic and return (model, topic_labels).
-    Topic label -1 means outlier (no assigned topic).
+    """Fit BERTopic and return (model, topic_labels). Topic label -1 means outlier (no
+    assigned topic).
     """
     embedding_model = SentenceTransformer("all-MiniLM-L6-v2")
 
@@ -53,9 +48,8 @@ def train(texts: list[str], min_topic_size: int) -> tuple[Any, list[int]]:
 
 
 def get_topic_distributions(model: Any, texts: list[str]) -> np.ndarray:
-    """
-    Return approximate per-document topic probability matrix.
-    Shape: (n_docs, n_topics).  Outlier topic (-1) is excluded.
+    """Return the approximate ``(n_docs, n_topics)`` topic-probability matrix, outlier
+    topic excluded.
     """
     topic_distr, _ = model.approximate_distribution(texts, batch_size=256)
     return np.array(topic_distr)
@@ -71,9 +65,8 @@ def get_top_words(model: Any, n_words: int = 10) -> dict[int, list[str]]:
 
 
 def evaluate_coherence(model: Any, texts: list[str]) -> float:
-    """
-    Gensim Cv coherence for BERTopic topics.
-    Falls back to a proxy overlap score if gensim is unavailable or raises.
+    """Gensim Cv coherence for BERTopic topics. Falls back to a proxy overlap score if
+    gensim is unavailable or raises.
     """
     top_words_dict = get_top_words(model, n_words=10)
     if not top_words_dict:
@@ -83,6 +76,7 @@ def evaluate_coherence(model: Any, texts: list[str]) -> float:
     try:
         from gensim.corpora import Dictionary
         from gensim.models.coherencemodel import CoherenceModel
+
         dictionary = Dictionary(token_lists)
         cm = CoherenceModel(
             topics=top_words,
@@ -100,8 +94,9 @@ def evaluate_coherence(model: Any, texts: list[str]) -> float:
         return float(np.mean(scores))
 
 
-def save_results(model: Any, topic_dist: np.ndarray,
-                 coherence: float, out_dir: Path) -> None:
+def save_results(
+    model: Any, topic_dist: np.ndarray, coherence: float, out_dir: Path
+) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     np.save(out_dir / "bertopic_topic_dist.npy", topic_dist)
     top_words = get_top_words(model)

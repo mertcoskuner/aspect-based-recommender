@@ -21,8 +21,8 @@
 #   the environment setup below (activate your own venv/conda env)
 #
 # Submit from the repository root, e.g.:
-#   sbatch run_experiments.sh
-#   TASK_FILE=scripts/hierarchical_experiments_tasks.txt sbatch run_experiments.sh
+#   sbatch scripts/run_experiments.sh
+#   TASK_FILE=scripts/hierarchical_experiments_tasks.txt sbatch scripts/run_experiments.sh
 
 # Run everything relative to the directory the job was submitted from.
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}" || exit 1

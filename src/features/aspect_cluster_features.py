@@ -1,15 +1,4 @@
-"""
-Feature builder for the hierarchical-aspect-cluster pipeline.
-
-Instead of the original raw-aspect vocabulary, this module creates per-product
-feature vectors over *aspect clusters* discovered by hierarchical clustering.
-
-Each product is represented as:
-    v(p) = [cluster_0_pos, cluster_0_neg, cluster_0_neu,
-            cluster_1_pos, cluster_1_neg, cluster_1_neu, ...]
-
-Optionally a rating column can be appended.
-"""
+"""Feature builder for the hierarchical-aspect-cluster pipeline."""
 
 import json
 import numpy as np
@@ -29,32 +18,18 @@ def build_aspect_cluster_features(
     with_rating: bool = True,
     rating_weight: float = 0.5,
 ) -> tuple[np.ndarray, list[str]]:
+    """Build per-product feature matrix using aspect-cluster sentiment ratios.
+
+    Returns ``(feature_matrix, product_ids)``.
     """
-    Build per-product feature matrix using aspect-cluster sentiment ratios.
+    clustered_profiles = aggregate_profiles_by_cluster(
+        aspect_profiles, aspect_to_cluster
+    )
+    n_clusters = max(aspect_to_cluster.values())
+    matrix, product_ids = build_cluster_sentiment_vectors(
+        clustered_profiles, n_clusters
+    )
 
-    Parameters
-    ----------
-    aspect_profiles : dict
-        {product_id: {aspect_term: {sentiment: count}}}
-    aspect_to_cluster : dict[str, int]
-        Mapping from raw aspect term to cluster label (1-indexed).
-    avg_ratings : dict[str, float] | None
-        Optional average rating per product (0-5 scale).
-    with_rating : bool
-        Whether to append a (standardised) rating column.
-    rating_weight : float
-        Block weight for the rating column after standardisation.
-
-    Returns
-    -------
-    feature_matrix : np.ndarray
-    product_ids : list[str]
-    """
-    clustered_profiles = aggregate_profiles_by_cluster(aspect_profiles, aspect_to_cluster)
-    n_clusters = max(aspect_to_cluster.values())  # labels are 1-indexed
-    matrix, product_ids = build_cluster_sentiment_vectors(clustered_profiles, n_clusters)
-
-    # Standardise sentiment block
     matrix = StandardScaler().fit_transform(matrix)
 
     if with_rating and avg_ratings:

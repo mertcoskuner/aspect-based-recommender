@@ -1,8 +1,8 @@
 # Data — never commit raw/processed datasets or model outputs
 data/raw/
 data/processed/
-data/results/bertopic_model
-data/results/bertopic_model/
+results/bertopic_model
+results/bertopic_model/
 
 # Python
 __pycache__/

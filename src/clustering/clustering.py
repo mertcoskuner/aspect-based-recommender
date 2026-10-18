@@ -1,10 +1,5 @@
-"""
-Product clustering over feature vectors.
-Algorithms: K-Means (sklearn) and HDBSCAN
-Evaluation : silhouette coefficient, saved to data/results/clustering_metrics.json
-
-Input:  feature matrix  np.ndarray  (n_products, n_features)
-Output: cluster label array (n_products,)
+"""Product clustering with K-Means and HDBSCAN; silhouette scores go to
+results/clustering_metrics.json.
 """
 
 import json
@@ -16,11 +11,10 @@ from sklearn.metrics import silhouette_score
 import hdbscan
 from umap import UMAP
 
-
 _UMAP_N_COMPONENTS = 10
-_UMAP_N_NEIGHBORS  = 15
-_UMAP_MIN_DIST     = 0.1
-_RANDOM_STATE      = 42
+_UMAP_N_NEIGHBORS = 15
+_UMAP_MIN_DIST = 0.1
+_RANDOM_STATE = 42
 
 
 def _reduce(X: np.ndarray) -> np.ndarray:
@@ -51,10 +45,8 @@ def run_hdbscan(X_red: np.ndarray, min_cluster_size: int) -> np.ndarray:
 
 
 def silhouette(X_red: np.ndarray, labels: np.ndarray) -> float:
-    """
-    Silhouette coefficient on already-reduced features.
-    HDBSCAN noise points (label == -1) are excluded before scoring.
-    Returns 0.0 if fewer than 2 non-noise clusters exist.
+    """Silhouette coefficient on reduced features, HDBSCAN noise (label -1) excluded;
+    0.0 with fewer than two clusters.
     """
     mask = labels != -1
     X_clean, labels_clean = X_red[mask], labels[mask]
@@ -64,7 +56,9 @@ def silhouette(X_red: np.ndarray, labels: np.ndarray) -> float:
 
     sample_size = min(len(X_clean), 5000)
     return float(
-        silhouette_score(X_clean, labels_clean, sample_size=sample_size, random_state=_RANDOM_STATE)
+        silhouette_score(
+            X_clean, labels_clean, sample_size=sample_size, random_state=_RANDOM_STATE
+        )
     )
 
 
@@ -74,44 +68,40 @@ def compare_and_save(
     hdbscan_min: int,
     out_path: Path,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, dict]:
-    """
-    Run K-Means and HDBSCAN on UMAP-reduced features, compute silhouette for each,
+    """Run K-Means and HDBSCAN on UMAP-reduced features, compute silhouette for each,
     persist per-run labels and metrics JSON.
 
     Reduction is done once so both algorithms share the same embedding.
 
-    Returns
-    -------
-    best_labels  : np.ndarray   label array from the algorithm with higher silhouette
-    km_labels    : np.ndarray   K-Means label array
-    hdb_labels   : np.ndarray   HDBSCAN label array
-    metrics      : dict         {kmeans_silhouette, hdbscan_silhouette, ...}
+    Returns best_labels  : np.ndarray   label array from the algorithm with higher
+    silhouette km_labels    : np.ndarray   K-Means label array hdb_labels   : np.ndarray
+    HDBSCAN label array metrics      : dict         {kmeans_silhouette,
+    hdbscan_silhouette, ...}.
     """
     X_red = _reduce(X)
 
-    km_labels  = run_kmeans(X_red, kmeans_k)
+    km_labels = run_kmeans(X_red, kmeans_k)
     hdb_labels = run_hdbscan(X_red, hdbscan_min)
 
-    km_sil  = silhouette(X_red, km_labels)
+    km_sil = silhouette(X_red, km_labels)
     hdb_sil = silhouette(X_red, hdb_labels)
 
     n_hdb_clusters = len(set(hdb_labels) - {-1})
     n_noise = int((hdb_labels == -1).sum())
 
     metrics = {
-        "kmeans_silhouette":   round(km_sil, 6),
-        "hdbscan_silhouette":  round(hdb_sil, 6),
-        "kmeans_n_clusters":   kmeans_k,
-        "hdbscan_n_clusters":  n_hdb_clusters,
+        "kmeans_silhouette": round(km_sil, 6),
+        "hdbscan_silhouette": round(hdb_sil, 6),
+        "kmeans_n_clusters": kmeans_k,
+        "hdbscan_n_clusters": n_hdb_clusters,
         "hdbscan_noise_count": n_noise,
-        "best_algorithm":      "kmeans" if km_sil >= hdb_sil else "hdbscan",
+        "best_algorithm": "kmeans" if km_sil >= hdb_sil else "hdbscan",
     }
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as f:
         json.dump(metrics, f, indent=2)
 
-    # Save per-run label arrays (never overwrite canonical files from other runs)
     np.save(out_path.parent / f"kmeans_labels_k{kmeans_k}.npy", km_labels)
     np.save(out_path.parent / f"hdbscan_labels_mcs{hdbscan_min}.npy", hdb_labels)
 

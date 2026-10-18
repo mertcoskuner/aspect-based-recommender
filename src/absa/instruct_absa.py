@@ -1,18 +1,5 @@
-"""
-Aspect-Based Sentiment Analysis using InstructABSA.
+"""Aspect-Based Sentiment Analysis using InstructABSA."""
 
-Model : kevinscaria/joint_tk-instruct-base-def-pos-neg-neut-combined (T5-based seq2seq)
-Task  : Joint — extracts aspect terms AND sentiment polarity in one pass
-
-Input  : review text strings
-Output : list of (aspect_term, sentiment_label) tuples per review
-         e.g. [("battery life", "positive"), ("keyboard", "negative")]
-
-Output format from the model: "battery life:positive, keyboard:negative"
-Special case — no aspect found: "noaspectterm:none"
-"""
-
-import re
 from collections import defaultdict
 from typing import Any
 
@@ -65,9 +52,8 @@ def _build_prompt(text: str) -> str:
 
 
 def _parse_output(output_text: str) -> list[tuple[str, str]]:
-    """
-    Parse model output string into (aspect, sentiment) tuples.
-    Expected format: "aspect1:sentiment1, aspect2:sentiment2"
+    """Parse model output string into (aspect, sentiment) tuples. Expected format:
+    "aspect1:sentiment1, aspect2:sentiment2".
     """
     tuples: list[tuple[str, str]] = []
     for chunk in output_text.split(","):
@@ -79,7 +65,6 @@ def _parse_output(output_text: str) -> list[tuple[str, str]]:
         aspect, _, sentiment = chunk.rpartition(":")
         aspect = aspect.strip()
         sentiment = sentiment.strip().lower()
-        # normalise label variants
         if sentiment.startswith("pos"):
             sentiment = "positive"
         elif sentiment.startswith("neg"):
@@ -95,8 +80,9 @@ def extract_tuples(text: str, model: Any, tokenizer: Any) -> list[tuple[str, str
     """Run inference on a single review and return (aspect, sentiment) tuples."""
     device = next(model.parameters()).device
     prompt = _build_prompt(text)
-    inputs = tokenizer(prompt, return_tensors="pt",
-                       truncation=True, max_length=512).to(device)
+    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512).to(
+        device
+    )
     with torch.no_grad():
         output_ids = model.generate(**inputs, max_new_tokens=128)
     output_text = tokenizer.decode(output_ids[0], skip_special_tokens=True)
@@ -106,9 +92,8 @@ def extract_tuples(text: str, model: Any, tokenizer: Any) -> list[tuple[str, str
 def extract_tuples_batch(
     texts: list[str], model: Any, tokenizer: Any
 ) -> list[list[tuple[str, str]]]:
-    """
-    Batch inference — faster than calling extract_tuples in a loop.
-    Returns a list of tuple-lists, one per input text.
+    """Batch inference — faster than calling extract_tuples in a loop. Returns a list of
+    tuple-lists, one per input text.
     """
     device = next(model.parameters()).device
     all_results: list[list[tuple[str, str]]] = []
@@ -116,8 +101,9 @@ def extract_tuples_batch(
     for i in range(0, len(texts), BATCH_SIZE):
         batch = texts[i : i + BATCH_SIZE]
         prompts = [_build_prompt(t) for t in batch]
-        inputs = tokenizer(prompts, return_tensors="pt", truncation=True,
-                           max_length=512, padding=True).to(device)
+        inputs = tokenizer(
+            prompts, return_tensors="pt", truncation=True, max_length=512, padding=True
+        ).to(device)
         with torch.no_grad():
             output_ids = model.generate(**inputs, max_new_tokens=128)
         decoded = tokenizer.batch_decode(output_ids, skip_special_tokens=True)
@@ -129,16 +115,7 @@ def extract_tuples_batch(
 def aggregate_by_product(
     df: pd.DataFrame,
 ) -> dict[str, dict[str, dict[str, int]]]:
-    """
-    Aggregate per-review tuples into per-product aspect profiles.
-
-    Returns:
-        {
-          product_id: {
-            aspect_term: {"positive": int, "negative": int, "neutral": int}
-          }
-        }
-    """
+    """Aggregate per-review tuples into per-product aspect profiles."""
     profiles: dict[str, dict[str, dict[str, int]]] = defaultdict(
         lambda: defaultdict(lambda: {"positive": 0, "negative": 0, "neutral": 0})
     )
